@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lissajous Physics Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="controls-sidebar">
+            <div class="logo-area">
+                <h1>Lissajous</h1>
+                <p class="subtitle">Physics Visualizer</p>
+            </div>
+
+            <div class="control-group">
+                <label for="freqX">Frequency X (a)</label>
+                <div class="slider-container">
+                    <input type="range" id="freqX" min="0" max="20" step="1" value="3">
+                    <span class="value-display" id="val-freqX">3</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="freqY">Frequency Y (b)</label>
+                <div class="slider-container">
+                    <input type="range" id="freqY" min="0" max="20" step="1" value="2">
+                    <span class="value-display" id="val-freqY">2</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="delta">Phase Shift (δ)</label>
+                <div class="slider-container">
+                    <input type="range" id="delta" min="0" max="6.28" step="0.01" value="1.57">
+                    <span class="value-display" id="val-delta">π/2</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="amplitude">Amplitude</label>
+                <div class="slider-container">
+                    <input type="range" id="amplitude" min="50" max="300" step="10" value="150">
+                    <span class="value-display" id="val-amplitude">150</span>
+                </div>
+            </div>
+
+            <div class="control-group checkbox-group">
+                <label for="auto-animate">Auto Animate Phase</label>
+                <input type="checkbox" id="auto-animate" checked>
+            </div>
+
+            <div class="control-group checkbox-group">
+                <label for="show-point">Show Point</label>
+                <input type="checkbox" id="show-point" checked>
+            </div>
+
+            <div class="control-group checkbox-group">
+                <label for="show-springs">Show Springs</label>
+                <input type="checkbox" id="show-springs">
+            </div>
+
+
+            <div class="info-panel">
+                <h3>Equations</h3>
+                <p>x = A · sin(a · t + δ)</p>
+                <p>y = B · sin(b · t)</p>
+            </div>
+        </aside>
+
+        <main class="canvas-area">
+            <canvas id="lissajousCanvas"></canvas>
+            <div class="overlay-info">
+                <p>Frequency Ratio: <span id="ratio-display">3:2</span></p>
+            </div>
+            <div class="scroll-indicator">
+                <span>↓</span>
+                <p>Scroll to Learn More</p>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- Educational Content -->
+    <section id="education" class="education-section">
+        <div class="edu-container">
+            <h2>Understanding the Physics</h2>
+
+            <div class="edu-step">
+                <div class="edu-text">
+                    <h3>1. Simple Harmonic Motion (1D)</h3>
+                    <p>Imagine a weight hanging on a spring. If you pull it down and let go, it bounces up and down.
+                        This specific type of back-and-forth movement is called <strong>Simple Harmonic Motion</strong>.
+                        Mathematically, the position over time looks like a sine wave: <code>y = sin(t)</code>.</p>
+                </div>
+                <div class="edu-visual">
+                    <!-- Placeholder or simple CSS animation could go here, but text is fine for now -->
+                </div>
+            </div>
+
+            <div class="edu-step">
+                <div class="edu-text">
+                    <h3>2. Two Oscillations (2D)</h3>
+                    <p>Now, imagine the weight can move <em>left-right</em> and <em>up-down</em> at the same time,
+                        controlled by two different springs.
+                        <br>One spring controls the X-position: <code>x = A·sin(at)</code>
+                        <br>The other controls the Y-position: <code>y = B·sin(bt)</code>
+                    </p>
+                </div>
+            </div>
+
+            <div class="edu-step">
+                <div class="edu-text">
+                    <h3>3. The Lissajous Pattern</h3>
+                    <p>When these two independent motions combine, they trace a path. If the frequencies (a and b) match
+                        up nicely (like 1:1, 1:2, 2:3), the path closes up into a loop. These beautiful loops are the
+                        <strong>Lissajous Curves</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery of Shapes -->
+    <section id="gallery" class="gallery-section">
+        <h2>Gallery of Common Shapes</h2>
+        <p class="gallery-subtitle">Click any shape to load it into the main visualizer!</p>
+
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Items generated by script.js -->
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
